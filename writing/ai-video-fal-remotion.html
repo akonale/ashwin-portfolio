@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Making AI videos with fal and Remotion | Ashwin Konale</title>
+  <meta name="description" content="What I learned from six AI video projects: generating shots on fal, writing video as code in Remotion, and combining both in one film.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="Making AI videos with fal and Remotion">
+  <meta property="og:description" content="What I learned from six AI video projects: generating shots on fal, writing video as code in Remotion, and combining both in one film.">
+  <link rel="canonical" href="https://konale-ashw.in/writing/ai-video-fal-remotion.html">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <div class="app">
+    <aside class="sidebar" aria-label="Site">
+      <a class="brand" href="../" aria-label="Ashwin Konale, home">
+        <span class="prompt">ak:~$</span><span class="cursor" aria-hidden="true"></span>
+      </a>
+      <nav class="nav">
+        <a href="../">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Home
+        </a>
+        <a href="../#services">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>Services
+        </a>
+        <a href="../#experience">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h12M4 12h12M4 18h8M19 15v6l3-2"/></svg>Experience
+        </a>
+        <a href="../#workbench" class="is-active">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h18v10H3zM7 9V5h10v4M7 13h2M11 13h2M15 13h2M8 16h8"/></svg>Workbench
+        </a>
+        <a href="../#contact">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg>Contact
+        </a>
+      </nav>
+    </aside>
+
+    <main id="main">
+      <header class="hero post-hero">
+        <div class="hero-bg" aria-hidden="true"></div>
+        <div class="hero-inner">
+          <div class="cover cover--post" data-pattern="waves" data-a="#FF5C8A" data-b="#2E1020" data-label="VIDEO" role="img" aria-label="Generated cover art"></div>
+          <div class="hero-text">
+            <p class="kicker"><a href="../#workbench">Workbench</a> / write-up</p>
+            <h1 class="post-title">Making AI videos with fal and Remotion</h1>
+            <p class="post-meta">December 2026 · 13 min read</p>
+          </div>
+        </div>
+      </header>
+
+      <article class="post">
+<p class="post-lede">Over the last couple of months I've been making short videos with AI. I didn't open a video editor once. I described what I wanted to Claude, and it did the work through two very different tools:</p>
+<ul>
+<li><strong><a href="https://fal.ai" target="_blank" rel="noopener">fal.ai</a></strong>: a hosted platform with hundreds of generative models for images, video and music, all behind one API. You describe a shot and a model <em>imagines</em> it.</li>
+<li><strong><a href="https://www.remotion.dev" target="_blank" rel="noopener">Remotion</a></strong>: a framework where a video is a React app. Every frame is a component, and the renderer turns it into an MP4. Nothing is imagined; every pixel is code.</li>
+</ul>
+<p>They solve different problems. The most useful things I learned were which one to reach for, and how to combine them in one film. This page covers what I made, what worked, what didn't, and what it cost.</p>
+<nav class="post-toc" aria-label="Contents">
+          <p class="post-toc-h">Contents</p>
+          <ol>
+          <li><a href="#what-i-made">What I made</a></li>
+          <li><a href="#part-1-fal-or-generating-video">Part 1: fal, or generating video</a></li>
+          <li><a href="#part-2-remotion-or-writing-video-as-code">Part 2: Remotion, or writing video as code</a></li>
+          <li><a href="#part-3-both-together-a-keychain-promo">Part 3: Both together, a keychain promo</a></li>
+          <li><a href="#which-one-should-you-use">Which one should you use?</a></li>
+          <li><a href="#key-takeaways">Key takeaways</a></li>
+          </ol>
+        </nav>
+
+<h2 id="what-i-made">What I made</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Project</th>
+<th>Tool</th>
+<th>Length</th>
+<th>What it was</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CRAM reel</td>
+<td>Remotion</td>
+<td>30 s, vertical</td>
+<td>An infographic reel with charts, log-scale bars and a fault-path diagram</td>
+</tr>
+<tr>
+<td>Stress in the body</td>
+<td>Remotion</td>
+<td>82 s, 1080p</td>
+<td>A 9-scene explainer: an anatomical figure with muscle groups glowing as stress builds</td>
+</tr>
+<tr>
+<td>The Life of a Shoe</td>
+<td>fal</td>
+<td>40 s</td>
+<td>A concept ad told from the shoe's point of view, from sketch to factory to a run in Florence</td>
+</tr>
+<tr>
+<td>Crystal Christmas deer</td>
+<td>both</td>
+<td>5 s</td>
+<td>A photo of a light-up deer sculpture made to gallop, once with fal and once with Remotion</td>
+</tr>
+<tr>
+<td>Team year-in-review</td>
+<td>fal</td>
+<td>~2 min</td>
+<td>A voiceover and background music for my team's end-of-year video</td>
+</tr>
+<tr>
+<td>Party Claude keychain promo</td>
+<td>both</td>
+<td>16.5 s, vertical</td>
+<td>A Reels-style ad for a 3D-printed keychain: a chat on screen, a jump out of the laptop, a techno-night reveal</td>
+</tr>
+</tbody>
+</table></div>
+<p>The deer is the best comparison, because it's the same idea done both ways.</p>
+<ul>
+<li><strong>With fal</strong>, I uploaded a photo and asked an image-to-video model (MiniMax H3 Max) to make the deer run. One request later I had a 5-second clip at 768p. It looked like <em>my</em> deer, in the mall where I took the photo.</li>
+<li><strong>With Remotion</strong>, Claude drew a low-poly glass deer in SVG, with rainbow facets, twinkling lights, a gallop cycle, snow, parallax bokeh and a floor reflection. It wasn't my photo any more, but every part of it can be changed and re-rendered.</li>
+</ul>
+<h2 id="part-1-fal-or-generating-video">Part 1: fal, or generating video</h2>
+<h3 id="storyboard-cheaply-before-you-spend-on-video">Storyboard cheaply before you spend on video</h3>
+<p>Video is where the money goes, so I made every creative decision on images first:</p>
+<ol>
+<li><strong>Pencil storyboards</strong> with Nano Banana 2.1, about $0.07 per sheet. Black-and-white sketches are enough to judge the story beats.</li>
+<li><strong>Four options per shot</strong> with Z-Image Turbo, about $0.003 per image. 64 photoreal options for 16 keyframes cost about <strong>$0.20</strong>. Claude put them on labelled contact sheets (A–D per shot) so I could just reply with letters.</li>
+<li>Only then <strong>animate the picks</strong> into video.</li>
+</ol>
+<p>Iterating on stills costs fractions of a cent. Iterating on video costs dollars.</p>
+<h3 id="consistency-comes-from-reference-images-not-prompts">Consistency comes from reference images, not prompts</h3>
+<p>Text-to-image gives you a different person and a different shoe in every shot. For the final keyframes I used an <strong>edit model</strong> (Nano Banana 2.1 edit) and passed in reference images, with prompts like <em>"the same young man from the first image (same face, same curly hair) … wearing the same plain white running shoes"</em>. Those keyframes then became the first frame of each image-to-video clip. That's what made the main character look like one person across the film.</p>
+<h3 id="models-dont-always-do-what-the-prompt-says">Models don't always do what the prompt says</h3>
+<p>Every prompt ended with <em>"no text, no logos, no brand marks"</em>. Some results still had:</p>
+<ul>
+<li>marks on the shoes that looked like real brands' logos</li>
+<li>brown leather dress shoes in a "running shoe factory" shot</li>
+<li>a full ship's-cabin window where I'd asked for a thin vent slot in a shipping container</li>
+</ul>
+<p>The fix is to look at everything (contact sheets help a lot), redo the misses with more specific prompts, and plan to paint out or crop what you can't fix. A content checker also declined one clip outright (the box opening). Plan for a shot or two simply not working.</p>
+<h3 id="movement-has-to-be-written-into-the-prompt">Movement has to be written into the prompt</h3>
+<p>My first version felt flat. The clips were pretty, but the camera just sat there. I wanted the shoe's point of view: when it's thrown in the factory, the whole world should spin; when someone picks it up, the camera should look up from under the shoe at their face.</p>
+<p>What helped:</p>
+<ul>
+<li><strong>Describe the camera move explicitly</strong>, e.g. <em>"continuous forward camera move"</em>, <em>"the camera slides low along the paper following the ink"</em>, not just the scene.</li>
+<li><strong>Test the movement on stills first.</strong> I generated a few point-of-view frames cheaply before animating anything.</li>
+<li><strong>Add motion in the edit.</strong> Camera roll and sway were added with ffmpeg afterwards, not by the model.</li>
+</ul>
+<h3 id="short-clips-stitched-in-ffmpeg">Short clips, stitched in ffmpeg</h3>
+<p>The film is many 2–3 second clips, not one long generation. Claude cut them together in ffmpeg:</p>
+<ul>
+<li>joins hidden by fading through white and black, so it reads as one continuous take</li>
+<li>clips slowed with <code>setpts</code> to fit the music, or trimmed before a bad frame</li>
+<li>a 40-second soundtrack from ElevenLabs Music (also on fal), with a low-pass filter to muffle the music while the camera is "inside the box"</li>
+</ul>
+<h3 id="voiceover-audition-voices-on-one-line-first">Voiceover: audition voices on one line first</h3>
+<p>For my team's year-in-review video I needed a narrator, not visuals. fal has ElevenLabs' text-to-speech models, and the process that worked:</p>
+<ol>
+<li><strong>Audition voices cheaply.</strong> I had the opening line read in four voices (Brian, George, Sarah and Alice), at about 2 cents each, and picked one before recording the whole script.</li>
+<li><strong>Sort out pronunciation before the full take.</strong> Acronyms and names are where TTS goes wrong. Decide which acronyms are spelled out and which are said as words (ours was "Rec-P", not "R-E-C-P"). Write tricky names phonetically in the script, e.g. the Turkish name Ece as "EH-jeh". Then listen to those exact spots.</li>
+<li><strong>Ask for timestamps.</strong> With word timestamps turned on, Claude could give me a table of when each paragraph starts, which made it easy to line the slides up with the voice.</li>
+<li><strong>Make a short and a long cut.</strong> A full version (about 2:15) and a compact one (about 2:00) cost about $0.14 each.</li>
+</ol>
+<h3 id="music-under-a-voice-duck-it">Music under a voice: duck it</h3>
+<p>The background track was an instrumental from ElevenLabs Music, prompted as understated corporate music made to sit under narration. Mixing it in ffmpeg used a few tricks:</p>
+<ul>
+<li>the music plays alone for 2.5 seconds before the voice starts, and fades out about 4 seconds after the last word</li>
+<li><strong>sidechain compression</strong> (<code>sidechaincompress</code>) automatically turns the music down while the narrator speaks and back up in the pauses</li>
+<li><code>loudnorm</code> to about −16 LUFS, so the final file isn't too quiet or too loud</li>
+</ul>
+<p>One catch: Claude can't hear. It balanced the mix by measuring loudness, so the final check has to be your own ears.</p>
+<p><strong>Check which fal account you're on.</strong> My fal connection was pointing at a team account with no credits, so jobs were blocked until I switched to my personal account. Make sure the account you expect is the one being charged.</p>
+<h3 id="what-it-cost">What it cost</h3>
+<p>The whole shoe ad session came to about <strong>$12</strong> at fal's list prices:</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>What</th>
+<th>Model</th>
+<th>Amount</th>
+<th>Approx. cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Video clips (720p)</td>
+<td>Happy Wan</td>
+<td>84 s over 34 clips, across 3 versions</td>
+<td>$8.40</td>
+</tr>
+<tr>
+<td>Consistent keyframes</td>
+<td>Nano Banana 2.1 edit</td>
+<td>35 images</td>
+<td>$1.75</td>
+</tr>
+<tr>
+<td>Soundtracks</td>
+<td>ElevenLabs Music v2.5</td>
+<td>110 s</td>
+<td>$1.10</td>
+</tr>
+<tr>
+<td>Pencil storyboards</td>
+<td>Nano Banana 2.1</td>
+<td>5 sheets</td>
+<td>$0.35</td>
+</tr>
+<tr>
+<td>Scene options</td>
+<td>Z-Image Turbo</td>
+<td>108 images</td>
+<td>$0.32</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td></td>
+<td></td>
+<td><strong>≈ $11.90</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>About 70% of that is video, and only 40 of the 84 generated seconds made the final cut. Drafting video at 480p would roughly halve the cost of the throwaway versions.</p>
+<h2 id="part-2-remotion-or-writing-video-as-code">Part 2: Remotion, or writing video as code</h2>
+<h3 id="how-it-works">How it works</h3>
+<p>A Remotion video is a React component that receives the current frame number. Animation is just maths on that number:</p>
+<pre><code class="language-tsx">const frame = useCurrentFrame();
+const opacity = interpolate(frame, [0, 30], [0, 1], {
+  extrapolateRight: &quot;clamp&quot;,
+});
+return &lt;div style={{ opacity }}&gt;Hello&lt;/div&gt;;
+</code></pre>
+<p>The renderer opens each frame in headless Chromium, screenshots it and encodes the frames with FFmpeg. Anything that works on a web page (SVG, CSS, fonts, charts) works in a video. <code>npx remotion studio</code> gives you a live preview with a timeline scrubber.</p>
+<h3 id="where-it-shines">Where it shines</h3>
+<ul>
+<li><strong>Exact content.</strong> Numbers, labels, log-scale bars and diagrams come out exactly right, because they're code. An AI video model will happily put the wrong number on a chart.</li>
+<li><strong>Deterministic edits.</strong> Changing one figure and re-rendering doesn't mean rolling the dice on a new clip.</li>
+<li><strong>Any aspect ratio.</strong> 9:16 for a reel and 16:9 for a talk are one prop apart.</li>
+<li><strong>Templated video.</strong> Pass in different data and get a new video each time.</li>
+</ul>
+<p>What you don't get is photorealism. The stress explainer is stylised SVG figures, not a filmed actor.</p>
+<h3 id="things-that-tripped-me-up">Things that tripped me up</h3>
+<p>Rendering in a headless Linux sandbox needed a few fixes:</p>
+<ul>
+<li>Point Remotion at an installed Chromium/Chrome (<code>Config.setBrowserExecutable(...)</code> or <code>--browser-executable</code>).</li>
+<li>Use the software GL renderer: <code>Config.setChromiumOpenGlRenderer('swangle')</code>.</li>
+<li>Add a <code>tsconfig.json</code> with <code>"jsx": "react-jsx"</code> if you scaffold by hand. Or use <code>npx create-video@latest --blank</code>, which sets it all up.</li>
+<li>Keep all randomness seeded with Remotion's <code>random("seed")</code>, not <code>Math.random()</code>, so every frame renders the same way every time.</li>
+</ul>
+<h3 id="check-stills-before-the-full-render">Check stills before the full render</h3>
+<p>A full render of the 82-second, 1080p explainer took long enough that it ran in the background. So the loop was:</p>
+<ol>
+<li>Render <strong>stills of the busiest moment in each scene</strong> with <code>renderStill</code> (one browser instance, many frames).</li>
+<li>Tile them into contact sheets with ffmpeg's <code>xstack</code> and review them.</li>
+<li>Fix the timing or positions, and render stills again.</li>
+<li>Only then render the full video.</li>
+</ol>
+<p>For motion, a single still isn't enough. For the deer's gallop, Claude tiled 16 consecutive frames into one image to check that the leg cycle looped smoothly.</p>
+<h3 id="motion-that-looks-physical">Motion that looks physical</h3>
+<p>For the deer, the background scroll and the stride had to stay in sync while the deer sped up from standing to a full gallop. The trick was to define <em>speed</em> over time with an eased curve, then sum it frame by frame to get both the distance scrolled and the stride phase. If you animate position directly, the legs slide on the floor.</p>
+<h3 id="licensing">Licensing</h3>
+<p>Remotion is free for individuals, non-profits and companies with up to 3 employees. Bigger for-profit companies need a paid company licence. Check <a href="https://www.remotion.dev/docs/license" target="_blank" rel="noopener">remotion.dev/license</a> before using it at work.</p>
+<h2 id="part-3-both-together-a-keychain-promo">Part 3: Both together, a keychain promo</h2>
+<p>The project I learned most from was a 16.5-second vertical promo for a Clawd keychain I'd 3D-printed. In the story, Claude tells Mira, a developer, it's time to log off. She almost says bye, then asks him to tag along. He puts on his party glasses, jumps out of the laptop as the real keychain, and the film ends on her in a techno club saying "Get your Claude today."</p>
+<h3 id="split-the-film-by-what-each-tool-is-good-at">Split the film by what each tool is good at</h3>
+<ul>
+<li><strong>Remotion</strong> made everything on the screen: big-type chat messages typed in one line at a time, and the pixel mascot bobbing, getting its glasses and leaping at the camera. Text in AI video gets garbled; in Remotion it is exact and lands on the exact frame.</li>
+<li><strong>AI video on fal</strong> made every shot with Mira, plus the real keychain landing in her hand.</li>
+<li><strong>Remotion was also the master timeline.</strong> The AI clips, voices and music were assembled, mixed and rendered there.</li>
+</ul>
+<p>The hand-off between the two is the trick. The pixel mascot leaps at the camera in Remotion until orange fills the frame, and on the music's drop it cuts to an AI shot of the real keychain landing in her palm. No AI clip ever has to turn pixels into plastic, because the cut does it.</p>
+<h3 id="a-character-sheet-keeps-her-the-same-person">A character sheet keeps her the same person</h3>
+<p>Before any shot, I wrote a character sheet for Mira and generated reference images from it: a face, a "house" look (grey hoodie, round clear glasses, claw clip, orange nails) and a "party" look (sequined dress, Y2K sunglasses). The party sheet was an <em>edit</em> of the house sheet, so her face stayed the same. The look anchors from the sheet were repeated in every prompt, and the matching sheet plus the face went into every AI shot as references.</p>
+<h3 id="getting-a-real-product-right-is-the-hardest-part">Getting a real product right is the hardest part</h3>
+<p>The keychain had to look like the actual print. The test results were blunt:</p>
+<ul>
+<li><strong>With no photo</strong>, the model drew a cat.</li>
+<li><strong>With one photo</strong>, it got the glasses and the tab right, but drew only two legs.</li>
+<li><strong>What fixed it:</strong> a photo with the keychain held by its ring so nothing covers it, and the anatomy spelled out in the prompt ("tab top centre, side protrusions, exactly four legs, two left and two right"). It passed on the second try, for $0.30.</li>
+</ul>
+<p>The workflow that came out of it:</p>
+<ol>
+<li>Photograph the product properly: plain background, lighting that matches the scene, straight on, two slight angles, edge-on and in a hand. Cut the photos out with BiRefNet on fal.</li>
+<li>Build the start and end frames of each shot in a multi-reference image editor (Nano Banana 2.1 Edit takes up to 14 references), using her sheets plus 3–4 keychain cutouts. Retries are cheap here.</li>
+<li>Animate with MiniMax H3 Max reference-to-video, which takes a start frame, an end frame <em>and</em> reference images, at $0.05 per second. The keychain is pinned at both ends, and the model sees the real product in between.</li>
+<li>If it still warps, the fix is a planar tracker in an editor: a flat object is easy to track and paste the real cutout over.</li>
+</ol>
+<h3 id="shot-craft-rules-for-prompts">Shot-craft rules for prompts</h3>
+<p>Every AI shot prompt followed the same rules:</p>
+<ul>
+<li>one action per clip</li>
+<li>a stated camera, often "locked off, no camera move"</li>
+<li>visible gestures instead of named emotions ("fingertips to her lips, eyes flick away and back", not "hesitant")</li>
+<li>three concrete set details (a rain-streaked window, a desk plant, a mug of tea)</li>
+<li>her glasses and the keychain restated every time</li>
+<li>no dialogue in the prompt; speech goes in during the edit</li>
+</ul>
+<p>Clips were generated at 2–3 seconds, the shortest the model allows, and trimmed hard to about a second each. Short clips also drift less. For the final line, her recorded voice was given to the model as target audio, so her lips match the words.</p>
+<h3 id="cut-for-reels-not-for-youtube">Cut for Reels, not for YouTube</h3>
+<ul>
+<li><strong>Hook in the first second.</strong> Frame 1 is already readable text with Claude's voice: no fade-in, no logo.</li>
+<li><strong>Works on mute.</strong> Every spoken line is on screen or captioned.</li>
+<li><strong>Safe zones.</strong> Keep text out of the bottom 20% and the right-hand 15%, where Instagram and TikTok put their buttons.</li>
+<li><strong>End on the loop point.</strong> The video stops on her wink, so a replay starts cleanly on the hook.</li>
+<li><strong>Plan the music to the frame.</strong> A cue sheet put the music cutting out on her hesitation, a riser under "Party glasses on" and a hard techno drop at exactly 10.5 s on the leap. If a generated track's drop doesn't land, generate the drop separately and splice it in on the beat.</li>
+<li>Turn on the platform's AI-generated label when posting.</li>
+</ul>
+<h3 id="what-it-cost-and-two-warnings">What it cost, and two warnings</h3>
+<p>Three versions, the character sheets, the storyboard and the keychain tests cost about <strong>$6</strong> on fal in total. The Remotion parts were free.</p>
+<ul>
+<li><strong>Save your assets.</strong> The version 3 cut cost about $1.60 instead of under $1, because a session restart meant its assets were generated twice.</li>
+<li><strong>Check the branding.</strong> The Claude name and character design are Anthropic's, so check you're allowed to sell something with them before the video goes live.</li>
+</ul>
+<h2 id="which-one-should-you-use">Which one should you use?</h2>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>If you need…</th>
+<th>Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Photoreal people, places, products</td>
+<td>fal</td>
+</tr>
+<tr>
+<td>To bring an existing photo to life</td>
+<td>fal (image-to-video)</td>
+</tr>
+<tr>
+<td>Charts, numbers, diagrams, text on screen</td>
+<td>Remotion</td>
+</tr>
+<tr>
+<td>An explainer where accuracy matters</td>
+<td>Remotion</td>
+</tr>
+<tr>
+<td>Many variants from data or a template</td>
+<td>Remotion</td>
+</tr>
+<tr>
+<td>To change one detail without regenerating</td>
+<td>Remotion</td>
+</tr>
+<tr>
+<td>Music or sound for either</td>
+<td>fal (e.g. ElevenLabs Music)</td>
+</tr>
+<tr>
+<td>A narrator for slides or a video</td>
+<td>fal (ElevenLabs text-to-speech)</td>
+</tr>
+</tbody>
+</table></div>
+<p>For most real projects, though, the answer is both, as the keychain promo showed: Remotion for anything on a screen or with text, fal for people and products, and a cut that hides the hand-off.</p>
+<h2 id="key-takeaways">Key takeaways</h2>
+<ol>
+<li><strong>Generative video is a casting call; Remotion is a script.</strong> fal gives you options to choose from, and Remotion gives you exactly what you wrote.</li>
+<li><strong>Decide on stills, spend on video.</strong> Storyboards and image options cost cents. Video is about 70% of the bill.</li>
+<li><strong>Consistency comes from reference images</strong>, using an edit model to make keyframes and then animating them.</li>
+<li><strong>Prompts are suggestions.</strong> "No logos" doesn't guarantee no logos. Look at every output.</li>
+<li><strong>Write the camera move into the prompt</strong>, and add the rest in the edit.</li>
+<li><strong>Short clips plus ffmpeg</strong> beat one long generation.</li>
+<li><strong>In Remotion, check stills and contact sheets before the full render.</strong></li>
+<li><strong>For voiceovers, audition on one line and fix pronunciations first</strong>, then duck the music under the voice.</li>
+<li><strong>For a real product, show the model real photos and spell out its shape.</strong> Pin it with start and end frames.</li>
+<li><strong>Combine them.</strong> Remotion for text and screens, AI for people and products, and a cut that hides the hand-off.</li>
+<li><strong>It's cheap.</strong> A whole 40-second concept ad, including three versions and the music, cost about $12.</li>
+</ol>
+
+        <aside class="post-cta">
+          <h2>Want a video like this for your business?</h2>
+          <p>I make short promos and explainers with AI, and help small businesses automate the rest.</p>
+          <a class="btn btn--play" href="mailto:ashwin.konale@gmail.com?subject=AI%20video">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Get in touch
+          </a>
+        </aside>
+      </article>
+
+      <p class="colophon">Built with Claude and hosted on GitHub Pages. © <span id="year">2026</span> Ashwin Konale</p>
+    </main>
+  </div>
+
+  <footer class="player" aria-label="Now reading">
+    <div class="player-progress" aria-hidden="true"><span></span></div>
+    <div class="player-track">
+      <div class="cover cover--xs" data-pattern="waves" data-a="#FF5C8A" data-b="#2E1020" data-label="" aria-hidden="true"></div>
+      <div>
+        <p class="player-title">Making AI videos with fal and Remotion</p>
+        <p class="player-artist">Now reading</p>
+      </div>
+    </div>
+    <div class="player-links">
+      <a href="https://github.com/akonale" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.3 1.1 2.9.8.1-.6.4-1.1.6-1.3-2.2-.3-4.6-1.1-4.6-5a3.9 3.9 0 0 1 1-2.7c-.1-.3-.5-1.3.1-2.7 0 0 .8-.3 2.8 1a9.6 9.6 0 0 1 5 0c1.9-1.3 2.8-1 2.8-1 .5 1.4.2 2.4.1 2.7a3.9 3.9 0 0 1 1 2.7c0 3.9-2.4 4.7-4.6 5 .4.3.7.9.7 1.8V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/ashwin-konale-20881049/" target="_blank" rel="noopener" aria-label="LinkedIn">
+        <svg viewBox="0 0 24 24" aria-hidden="true" class="fill"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.1c.5-1 1.8-1.9 3.7-1.9 4 0 4.7 2.6 4.7 6v5.4h-4v-4.8c0-1.2 0-2.6-1.6-2.6s-1.9 1.2-1.9 2.5v4.9h-4z"/></svg>
+      </a>
+      <a href="mailto:ashwin.konale@gmail.com" aria-label="Email">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 6 9-6"/></svg>
+      </a>
+    </div>
+  </footer>
+
+  <script src="../main.js"></script>
+</body>
+</html>
