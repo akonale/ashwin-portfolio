@@ -111,19 +111,42 @@
         <h2 id="keychain">Party Claude keychain</h2>
         <p>A 16.5-second Reels ad for a keychain I 3D-printed. Remotion made everything on the laptop screen; fal made Mira and the real keychain.</p>
 
-        <figure class="wide">
-          <img src="media/ai-video/key-casting.jpg" alt="Four generated portraits of the character Mira" loading="lazy" width="1100" height="481">
-          <figcaption><b>Casting.</b> Four takes on Mira from one written description. I picked the second.</figcaption>
-        </figure>
-        <figure class="wide">
-          <img src="media/ai-video/key-sheet.jpg" alt="Character sheet of Mira in her party outfit, five poses" loading="lazy" width="1100" height="619">
-          <figcaption><b>Her character sheet</b> goes into every shot as a reference, so she stays the same person.</figcaption>
-        </figure>
+        <h3>How I made it, step by step</h3>
+        <ol class="process">
+          <li>
+            <div class="process-media"><blockquote class="prompt">Mira, 21, junior frontend developer. Fair skin, rosy cheeks, hazel-green eyes, round clear glasses, jet-black hair with curtain bangs, short orange nails, a thin silver ring.</blockquote></div>
+            <div><b>Write her down</b><p>One short description with fixed "look anchors". Every later prompt repeats them word for word.</p></div>
+          </li>
+          <li>
+            <div class="process-media"><img src="media/ai-video/key-casting.jpg" alt="Four generated portraits of the character Mira" loading="lazy" width="1100" height="481"></div>
+            <div><b>Cast her</b><p>Four portraits from that description. I picked the second.</p></div>
+          </li>
+          <li>
+            <div class="process-media"><img src="media/ai-video/key-sheet-house.jpg" alt="Character sheet of Mira in a grey hoodie: front, three-quarter, profile, back and hands" loading="lazy" width="1100" height="614"></div>
+            <div><b>Make a character sheet</b><p>From the chosen portrait, one image with five views: front, three-quarter, profile, back and her hands. Plain grey background, even light, no text.</p></div>
+          </li>
+          <li>
+            <div class="process-media"><img src="media/ai-video/key-sheet.jpg" alt="Character sheet of Mira in a black sequined party dress" loading="lazy" width="1100" height="619"></div>
+            <div><b>One sheet per outfit</b><p>Same portrait as the reference, same look anchors, only the clothes change in the prompt. Her face matches across both.</p></div>
+          </li>
+          <li>
+            <div class="process-media"><img class="small" src="media/ai-video/key-photo.jpg" alt="Phone photo of the orange 3D-printed keychain on a notebook page" loading="lazy" width="700" height="668"></div>
+            <div><b>Photograph the product</b><p>I used one phone photo on a notebook page, with nothing covering it. Better: a plain background, light that matches the scene, straight on, two angles, edge-on and one in a hand. Cut them out with BiRefNet on fal.</p></div>
+          </li>
+          <li>
+            <div class="process-media"><img src="media/ai-video/key-refs-to-frame.jpg" alt="The keychain photo, Mira's face and her sheet combined into one generated frame of the keychain in her palm" loading="lazy" width="797" height="640"></div>
+            <div><b>Build the start frame</b><p>Give an image editor the photo, her face and her sheet, then describe the shot. Spell out the product: "flat orange pixel character, four short legs, black pixel sunglasses, a tab with a metal ring". Retries here cost about $0.15.</p></div>
+          </li>
+          <li>
+            <div class="process-media"><video class="clip" muted loop playsinline preload="none" poster="media/ai-video/key-palm.jpg" width="360" height="630"><source src="media/ai-video/key-palm.mp4" type="video/mp4"></video></div>
+            <div><b>Animate it</b><p>Reference-to-video takes the start frame, an end frame and the references, so the keychain stays itself while things move. About $0.05 a second.</p></div>
+          </li>
+        </ol>
 
         <div class="reel-row">
           <figure><video class="clip" muted loop playsinline preload="none" poster="media/ai-video/key-pushin.jpg" width="360" height="630"><source src="media/ai-video/key-pushin.mp4" type="video/mp4"></video><figcaption>Hesitates</figcaption></figure>
           <figure><video class="clip" muted loop playsinline preload="none" poster="media/ai-video/key-wave.jpg" width="360" height="630"><source src="media/ai-video/key-wave.mp4" type="video/mp4"></video><figcaption>Tag along?</figcaption></figure>
-          <figure><video class="clip" muted loop playsinline preload="none" poster="media/ai-video/key-palm.jpg" width="360" height="630"><source src="media/ai-video/key-palm.mp4" type="video/mp4"></video><figcaption>The drop</figcaption></figure>
+          <figure><video class="clip" muted loop playsinline preload="none" poster="media/ai-video/key-hall.jpg" width="360" height="630"><source src="media/ai-video/key-hall.mp4" type="video/mp4"></video><figcaption>Heading out</figcaption></figure>
           <figure><video class="clip" muted loop playsinline preload="none" poster="media/ai-video/key-club.jpg" width="360" height="630"><source src="media/ai-video/key-club.mp4" type="video/mp4"></video><figcaption>Techno night</figcaption></figure>
         </div>
 
@@ -133,8 +156,8 @@
             <p>In Remotion, the pixel mascot leaps at the camera. On the music's drop it cuts to the real keychain landing in her palm. No AI clip has to turn pixels into plastic.</p>
           </div>
           <div class="card">
-            <h3>Show it the real product</h3>
-            <p>No photo: it drew a cat. One photo: two legs. A photo held by the ring, plus "exactly four legs" in the prompt: right.</p>
+            <h3>What went wrong first</h3>
+            <p>No photo: it drew a cat. One photo: two legs. Spelling out "exactly four legs" fixed it.</p>
           </div>
           <div class="card">
             <h3>Cut for Reels</h3>
